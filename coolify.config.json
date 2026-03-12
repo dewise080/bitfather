@@ -1,0 +1,53 @@
+{
+  "baseUrl": "https://cool.whatsynaptic.com",
+  "apiKey": "3|oernl6Bg9PG3cA463zmqK2VEZYCSCXN7NaPvGRaua842f022",
+  "deploy": {
+    "composeTemplatePath": "docker-compose.yml",
+    "serverUuid": "k8cc4gksg0os4s88w00kkosk",
+    "projectUuid": "c8s40cg0gkow8okgogkow4kc",
+    "environmentName": "production",
+    "environmentUuid": "ws4c4s8wokcwccc884ok4wgo",
+    "nameTemplate": "openclaw-{{CLIENT_SLUG}}",
+    "description": "OpenClaw custom deployment from Telegram mini app",
+    "instantDeploy": true,
+    "forceDomainOverride": false,
+    "userFields": [
+      {
+        "key": "CLIENT_SLUG",
+        "label": "Client slug",
+        "placeholder": "acme",
+        "type": "text",
+        "required": true
+      },
+      {
+        "key": "SERVICE_PASSWORD_OPENCLAW",
+        "label": "OpenClaw password",
+        "placeholder": "Strong password",
+        "type": "password",
+        "required": true
+      },
+      {
+        "key": "TELEGRAM_BOT_TOKEN",
+        "label": "Telegram bot token",
+        "placeholder": "123456:ABCDEF...",
+        "type": "text",
+        "required": true
+      }
+    ],
+    "constants": {
+      "SERVICE_USER_OPENCLAW": "admin",
+      "SERVICE_PASSWORD_64_GATEWAYTOKEN": "{{SERVICE_PASSWORD_OPENCLAW}}",
+      "AI_GATEWAY_API_KEY": ""
+    },
+    "urls": [
+      {
+        "name": "openclaw",
+        "url": "http://oc-{{CLIENT_SLUG}}.whatsynaptic.com"
+      },
+      {
+        "name": "browser",
+        "url": "http://browser-{{CLIENT_SLUG}}.whatsynaptic.com"
+      }
+    ]
+  }
+}

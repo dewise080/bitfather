@@ -1,0 +1,71 @@
+services:
+  openclaw:
+    image: 'medtouadmin/openclaw-custom:latest'
+    environment:
+      AUTH_USERNAME: '${SERVICE_USER_OPENCLAW}'
+      AUTH_PASSWORD: '${SERVICE_PASSWORD_OPENCLAW}'
+      TELEGRAM_BOT_TOKEN: '${TELEGRAM_BOT_TOKEN}'
+
+
+      OPENCLAW_GATEWAY_TOKEN: '${SERVICE_PASSWORD_64_GATEWAYTOKEN}'
+      OPENCLAW_GATEWAY_BIND: '${OPENCLAW_GATEWAY_BIND:-loopback}'
+      OPENCLAW_STATE_DIR: /data/.openclaw
+      OPENCLAW_WORKSPACE_DIR: /data/workspace
+
+      BROWSER_CDP_URL: 'http://browser:9223'
+      BROWSER_DEFAULT_PROFILE: '${BROWSER_DEFAULT_PROFILE:-openclaw}'
+      BROWSER_EVALUATE_ENABLED: '${BROWSER_EVALUATE_ENABLED:-true}'
+      BROWSER_SNAPSHOT_MODE: '${BROWSER_SNAPSHOT_MODE:-efficient}'
+      BROWSER_REMOTE_TIMEOUT_MS: '${BROWSER_REMOTE_TIMEOUT_MS:-1500}'
+      BROWSER_REMOTE_HANDSHAKE_TIMEOUT_MS: '${BROWSER_REMOTE_HANDSHAKE_TIMEOUT_MS:-3000}'
+
+      # AI providers
+      AI_GATEWAY_API_KEY: '${AI_GATEWAY_API_KEY:-PuBmOhzaZq2qPZ3ZHrDapdGsBKXxRPUZqmju84F4}'
+      AI_GATEWAY_BASE_URL: '${AI_GATEWAY_BASE_URL:-https://gateway.ai.cloudflare.com/v1/79b7f6c5db3cccd042c2cc46e2ff6dcc/lotfinity/compat/chat/completions}'
+      OPENCLAW_PRIMARY_MODEL: '${OPENCLAW_PRIMARY_MODEL:-openrouter/openrouter/free}'
+      ANTHROPIC_API_KEY: '${ANTHROPIC_API_KEY:-}'
+      OPENROUTER_API_KEY: '${OPENROUTER_API_KEY:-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}'
+
+      # Telegram
+      TELEGRAM_DM_POLICY: '${TELEGRAM_DM_POLICY:-open}'
+      TELEGRAM_ALLOW_FROM: '${TELEGRAM_ALLOW_FROM:-*}'
+      TELEGRAM_GROUP_POLICY: '${TELEGRAM_GROUP_POLICY:-allowlist}'
+      TELEGRAM_GROUP_ALLOW_FROM: '${TELEGRAM_GROUP_ALLOW_FROM:-*}'
+
+      PORT: '8080'
+      OPENCLAW_GATEWAY_PORT: '18789'
+
+      # FQDN — used by configure-patch.js to set allowedOrigins automatically
+      SERVICE_FQDN_OPENCLAW: 'http://oc-${CLIENT_SLUG}.whatsynaptic.com'
+      SERVICE_URL_OPENCLAW: 'http://oc-${CLIENT_SLUG}.whatsynaptic.com'
+
+      SERVICE_NAME_OPENCLAW: openclaw
+      SERVICE_NAME_BROWSER: browser
+
+    volumes:
+      - 'openclaw-data:/data'
+    depends_on:
+      browser:
+        condition: service_healthy
+    restart: unless-stopped
+
+  browser:
+    image: 'coollabsio/openclaw-browser:latest'
+    environment:
+      PUID: '1000'
+      PGID: '1000'
+      TZ: Etc/UTC
+      CHROME_CLI: '--remote-debugging-port=9222'
+      SERVICE_FQDN_BROWSER_3000: 'http://browser-${CLIENT_SLUG}.whatsynaptic.com'
+      SERVICE_URL_BROWSER_3000: 'http://browser-${CLIENT_SLUG}.whatsynaptic.com'
+      SERVICE_NAME_OPENCLAW: openclaw
+      SERVICE_NAME_BROWSER: browser
+    volumes:
+      - 'browser-data:/config'
+    shm_size: 2g
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/9222' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped

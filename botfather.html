@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>BotFather UI Shell</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="MobileOptimized" content="176" />
+    <meta name="HandheldFriendly" content="True" />
+    <meta
+      name="description"
+      content="BotFather-style mini app shell wired to Coolify services and mapped URLs."
+    />
+
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/bootstrap-extra.css" rel="stylesheet" />
+    <link href="css/jquery-ui.min.css" rel="stylesheet" />
+    <link href="css/botfather.css" rel="stylesheet" />
+  </head>
+  <body class="emoji_image">
+    <main class="tm-main">
+      <section class="tm-main-intro">
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop stop-color='%2366b6ff'/%3E%3Cstop offset='1' stop-color='%23248bda'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='160' height='160' fill='url(%23g)'/%3E%3Ctext x='80' y='101' text-anchor='middle' font-size='64' font-family='Arial' fill='white'%3EB%3C/text%3E%3C/svg%3E"
+          class="tm-main-intro-picture"
+          alt="BotFather avatar"
+        />
+        <h1 class="tm-main-intro-header">BotFather</h1>
+        <p class="tm-main-intro-text" style="max-width: 312px">
+          Service data loads from a local Coolify config file while preserving this BotFather-style UI shell.
+        </p>
+      </section>
+
+      <section class="tm-section">
+        <div class="tm-section-header">
+          <h2 class="tm-section-header-text">Agent tools</h2>
+        </div>
+        <div class="tm-row-container" style="padding: 14px;">
+          <a href="create-agent.html" class="btn btn-primary" style="display: block; width: 100%; text-align: center;">
+            CREATE AGENT
+          </a>
+        </div>
+      </section>
+
+      <form action="#" class="tm-section tm-main-search-form" onsubmit="return false;">
+        <div class="icon-before icon-search tm-field tm-search-field js-main-search-field">
+          <input
+            type="search"
+            class="form-control tm-input tm-search-input"
+            name="query"
+            value=""
+            placeholder="Search"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <span class="icon-before icon-search-clear tm-search-clear js-form-clear"></span>
+        </div>
+      </form>
+
+      <section class="tm-section">
+        <div class="tm-section-header">
+          <h2 class="tm-section-header-text">My services</h2>
+        </div>
+        <div id="coolify-status" class="tm-row-description" style="padding: 0 14px 8px;">
+          Loading Coolify config...
+        </div>
+
+        <div class="tm-table-wrap js-results">
+          <a class="tm-row tm-row-add js-dashboard-link" href="#" target="_blank" rel="noopener">
+            <span class="tm-icon"></span><span>Open Coolify Dashboard</span>
+          </a>
+        </div>
+
+        <div class="tm-table-wrap hidden js-results-empty">
+          <div class="tm-row-container tm-row-results-empty">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Ccircle cx='28' cy='28' r='28' fill='%23293440'/%3E%3Cpath d='M39 39l-7.5-7.5' stroke='%238a98a6' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='24' r='10' stroke='%238a98a6' stroke-width='3' fill='none'/%3E%3C/svg%3E"
+              width="56"
+              height="56"
+              alt="No results"
+            />
+            <b>No Results</b>
+            <div class="js-results-empty-help"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/botfather-mock.js"></script>
+  </body>
+</html>
